@@ -19,3 +19,4 @@ reports/
 compile_commands.json
 *.cache
 *.tmp
+*.zip
