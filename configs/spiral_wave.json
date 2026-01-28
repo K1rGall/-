@@ -1,0 +1,11 @@
+{
+  "grid": { "size": 32, "states": 3, "boundary": "wrap" },
+  "neighborhood": { "type": "moore", "radius": 1 },
+  "rules": [
+    { "when": [ { "dx": 1, "dy": 0, "op": "==", "value": 1 }, { "dx": 0, "dy": 0, "op": "==", "value": 0 } ], "then": 1 },
+    { "when": [ { "dx": 1, "dy": 0, "op": "==", "value": 2 }, { "dx": 0, "dy": 0, "op": "==", "value": 1 } ], "then": 2 },
+    { "when": [ { "dx": 1, "dy": 0, "op": "==", "value": 0 }, { "dx": 0, "dy": 0, "op": "==", "value": 2 } ], "then": 0 }
+  ],
+  "default": { "policy": "keep" },
+  "init": { "type": "random", "seed": 42, "p": [0.34, 0.33, 0.33] }
+}

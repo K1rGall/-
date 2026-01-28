@@ -1,0 +1,10 @@
+{
+  "grid": { "size": 24, "states": 2, "boundary": "wrap" },
+  "neighborhood": { "type": "vonneumann", "radius": 1 },
+  "rules": [
+    { "when": [ { "dx": 1, "dy": 0, "op": "==", "value": 1 }, { "dx": 0, "dy": 0, "op": "==", "value": 0 } ], "then": 1 },
+    { "when": [ { "dx": 1, "dy": 0, "op": "==", "value": 1 }, { "dx": 0, "dy": 0, "op": "==", "value": 1 } ], "then": 0 }
+  ],
+  "default": { "policy": "keep" },
+  "init": { "type": "random", "seed": 7, "p": [0.5, 0.5] }
+}

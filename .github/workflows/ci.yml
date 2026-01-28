@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup CMake
+        uses: jwlawson/actions-setup-cmake@v1
+        with:
+          cmake-version: '3.26.4'
+      - name: Configure (Debug)
+        run: cmake --preset debug
+      - name: Build (Debug)
+        run: cmake --build --preset debug
+      - name: Run tests
+        run: ctest --preset debug

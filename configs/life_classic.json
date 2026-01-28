@@ -1,0 +1,16 @@
+{
+  "grid": { "size": 80, "states": 2, "boundary": "wrap" },
+  "neighborhood": { "type": "moore", "radius": 1 },
+  "rules": [
+    {
+      "when": [ { "dx": 0, "dy": 0, "op": "==", "value": 1 } ],
+      "expr": "(1-abs(cell(-1,-1)+cell(0,-1)+cell(1,-1)+cell(-1,0)+cell(1,0)+cell(-1,1)+cell(0,1)+cell(1,1)+(0-2)))+(1-abs(cell(-1,-1)+cell(0,-1)+cell(1,-1)+cell(-1,0)+cell(1,0)+cell(-1,1)+cell(0,1)+cell(1,1)+(0-3)))"
+    },
+    {
+      "when": [ { "dx": 0, "dy": 0, "op": "==", "value": 0 } ],
+      "expr": "1-abs(cell(-1,-1)+cell(0,-1)+cell(1,-1)+cell(-1,0)+cell(1,0)+cell(-1,1)+cell(0,1)+cell(1,1)+(0-3))"
+    }
+  ],
+  "default": { "policy": "keep" },
+  "init": { "type": "random", "seed": 1, "p": [0.75, 0.25] }
+}
